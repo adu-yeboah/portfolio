@@ -14,13 +14,16 @@ const About = () => {
           />
           <Reveal className="space-y-6 text-lg text-neutral-400 leading-relaxed">
             <p>
-              I&apos;m a Full Stack Engineer based in Ghana with 3+ years of experience
-              shipping production mobile apps to the App Store &amp; Google Play, and
-              building high-performance web applications with React, Next.js, and Laravel.
+              I&apos;m a Full Stack Engineer based in Accra, Ghana, with 3+ years of
+              professional experience building production web and mobile
+              applications in TypeScript — across React, Next.js, and React Native.
             </p>
             <p>
-              My focus is simple: ship reliable software that solves real problems —
-              from mobile apps in users&apos; hands to the backends that power them.
+              My work spans the full stack: architecting multi-tenant SaaS features
+              with strict role-based access control, integrating payments and
+              third-party OAuth, engineering idempotent webhook logic, and
+              enforcing CI/CD quality gates. I do my best work in fast-moving,
+              ambiguous environments.
             </p>
           </Reveal>
           <Reveal className="flex gap-14 pt-10">

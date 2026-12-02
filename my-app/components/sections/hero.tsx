@@ -29,8 +29,9 @@ const Hero = () => {
                 Full Stack Engineer
               </h1>
               <p className="text-lg text-neutral-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Shipping production mobile apps to the App Store &amp; Google Play,
-                and building scalable web applications with React, Next.js, and Laravel.
+                Building production web and mobile apps with React, Next.js, and
+                React Native in TypeScript — from Node.js backends and payment
+                integrations to App Store &amp; Google Play releases.
               </p>
             </div>
 

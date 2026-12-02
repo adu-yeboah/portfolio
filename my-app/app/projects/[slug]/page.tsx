@@ -40,23 +40,43 @@ export default async function ProjectDetail({ params }: Props) {
     notFound();
   }
 
-  // A very simple markdown-like renderer for headings and paragraphs
+  // Inline markdown: **bold** and `code`
+  const renderInline = (text: string) => {
+    return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((token, i) => {
+      if (token.startsWith('**') && token.endsWith('**')) {
+        return <strong key={i}>{token.slice(2, -2)}</strong>;
+      }
+      if (token.startsWith('`') && token.endsWith('`')) {
+        return (
+          <code
+            key={i}
+            className="font-mono text-sm bg-neutral-900 border border-neutral-800 rounded px-1.5 py-0.5"
+          >
+            {token.slice(1, -1)}
+          </code>
+        );
+      }
+      return token;
+    });
+  };
+
+  // A very simple markdown-like renderer for headings, lists, and paragraphs
   const renderContent = (content: string) => {
     return content.split('\n\n').map((block, index) => {
       if (block.startsWith('## ')) {
         return (
           <h2 key={index} className="text-2xl font-bold text-white mt-8 mb-4">
-            {block.replace('## ', '')}
+            {renderInline(block.replace('## ', ''))}
           </h2>
         );
       }
-      
+
       const lines = block.split('\n');
       if (lines.some(line => line.startsWith('- '))) {
          return (
            <ul key={index} className="list-disc pl-5 space-y-2 text-gray-300 mb-6">
              {lines.map((line, i) => (
-               <li key={i}>{line.replace('- ', '')}</li>
+               <li key={i}>{renderInline(line.replace('- ', ''))}</li>
              ))}
            </ul>
          );
@@ -64,7 +84,7 @@ export default async function ProjectDetail({ params }: Props) {
 
       return (
         <p key={index} className="text-gray-300 mb-6 leading-relaxed">
-          {block}
+          {renderInline(block)}
         </p>
       );
     });

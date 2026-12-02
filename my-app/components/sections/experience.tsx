@@ -2,7 +2,7 @@
 
 import Reveal from '@/components/reveal';
 import SectionHeader from '@/components/sectionHeader';
-import { experiences } from '@/lib/data';
+import { experiences, education } from '@/lib/data';
 
 const Experience = () => {
   return (
@@ -31,6 +31,14 @@ const Experience = () => {
               </ul>
             </Reveal>
           ))}
+
+          <Reveal className="pt-4 mt-2 border-t border-neutral-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <div>
+              <p className="text-xs uppercase tracking-wider text-neutral-500 mb-1">Education</p>
+              <h3 className="text-lg font-semibold">{education.degree}</h3>
+            </div>
+            <p className="text-neutral-400">{education.school}</p>
+          </Reveal>
         </div>
       </div>
     </section>

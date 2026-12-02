@@ -6,8 +6,8 @@ const outfit = Outfit({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'Adu Yeboah Samuel | Full Stack Engineer',
-  description: 'Full Stack Engineer with 3+ years shipping production mobile apps (App Store & Google Play) and high-performance web applications with React, Next.js, and Laravel.',
-  keywords: ['Software Developer', 'React Native', 'Laravel', 'Next.js', 'Ghana Developer', 'Full Stack Developer', 'Adu Yeboah Samuel'],
+  description: 'Full Stack Engineer with 3+ years of experience building production web and mobile apps with React, Next.js, and React Native in TypeScript — Node.js backends, payments, and App Store & Google Play releases.',
+  keywords: ['Software Developer', 'React Native', 'Node.js', 'Next.js', 'TypeScript', 'Ghana Developer', 'Full Stack Developer', 'Adu Yeboah Samuel'],
   authors: [{ name: 'Adu Yeboah Samuel' }],
   openGraph: {
     title: 'Adu Yeboah Samuel | Full Stack Engineer',

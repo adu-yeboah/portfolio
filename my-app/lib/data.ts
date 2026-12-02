@@ -1,118 +1,124 @@
 import {
   Code2,
-  Smartphone,
   Database,
-  Layout,
+  GitBranch,
+  CloudUpload,
   Github,
   Mail,
   Linkedin,
-  CloudUpload,
+  Phone,
+  MapPin,
 } from "lucide-react";
 
 export const navigationItems = [
   { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
 
 export const skills = [
   {
-    category: "Mobile Development",
-    icon: Smartphone,
-    items: [
-      "React Native",
-      "Expo",
-      "Expo Router",
-      "Reanimated",
-      "Gesture Handler",
-    ],
-    color: "text-blue-400",
-  },
-  {
-    category: "Frontend Development",
-    icon: Layout,
+    category: "Frontend & Mobile",
+    icon: Code2,
     items: [
       "React.js",
-      "Next.js",
+      "Next.js (SSR)",
+      "React Native",
+      "Expo",
       "TypeScript",
-      "Tailwind CSS",
-      "Framer Motion",
     ],
-    color: "text-cyan-400",
   },
   {
-    category: "Backend & APIs",
+    category: "Backend & Databases",
     icon: Database,
     items: [
       "Node.js",
-      "Laravel",
-      "Express",
       "REST APIs",
       "WebSockets",
+      "PostgreSQL",
       "MySQL",
+      "MongoDB",
     ],
-    color: "text-emerald-400",
   },
   {
-    category: "Release & SDKs",
+    category: "Testing & CI/CD",
+    icon: GitBranch,
+    items: [
+      "Jest",
+      "React Testing Library",
+      "GitHub Actions",
+      "ESLint",
+      "Prettier",
+    ],
+  },
+  {
+    category: "Integrations & Deployment",
     icon: CloudUpload,
     items: [
-      "EAS Build/Submit",
       "Stripe",
       "PayStack",
+      "Hubtel",
       "Google OAuth",
+      "Gemini API",
+      "Vercel",
       "AWS",
-      "AZURE",
-      "railway",
-      "namecheap",
+      "Azure",
     ],
-    color: "text-purple-400",
   },
 ];
 
 export const experiences = [
   {
     company: "Cognize Corporation",
-    role: "Full Stack Developer",
-    period: "Sep 2025 – Present",
+    role: "Full-Stack Developer",
+    period: "2025 – Present",
     description:
-      "Lead development across mobile (React Native/Expo) and web (React.js/Next.js) for two production educational platforms — shipping updates to both the App Store and Google Play.",
+      "Build and maintain two production cross-platform apps (iOS & Android) — Bestrator (job matching) and Tenscit (academic document analysis) — shipping updates to both the App Store and Google Play.",
     achievements: [
-      "Built subscription systems combining Stripe (Android) and iOS In-App Purchases across both apps.",
-      "Implemented OTP verification, role-based access control, and secure token management.",
-      "Built interactive features: animated lesson flows, quizzes with real-time feedback, and Chart.js visualizations.",
-      "Developed web admin dashboard for content management, user analytics, and platform configuration.",
-    ],
-  },
-  {
-    company: "Freelance — Multiple Clients",
-    role: "Full Stack Developer",
-    period: "2022 – Present",
-    description:
-      "Architected and delivered production mobile and web applications across fintech, e-commerce, and real estate industries.",
-    achievements: [
-      "Shipped multiple React Native/Expo apps to the Apple App Store and Google Play.",
-      "Built responsive multi-role dashboards (Individual/Business/Enterprise) with Framer Motion and Chart.js.",
-      "Integrated Stripe and PayStack payment processing for subscription management.",
-      "Delivered SEO-optimized Next.js landing pages with 90+ Lighthouse scores.",
+      "Own the full release cycle end-to-end: EAS builds, store submissions, versioning, and release notes for both platforms.",
+      "Built subscription systems combining Stripe (Android) and iOS In-App Purchases, including sandbox/production environment detection and backend receipt verification.",
+      "Implemented authentication with OTP verification, role-based access control, and secure token management.",
+      "Built real-time quota enforcement and offline-first data persistence for AI-analysis features.",
+      "Wrote end-to-end and component tests with Jest and React Testing Library for critical flows such as registration and resource entitlement.",
+      "Enforced type safety across 50+ components per app using TypeScript strict mode, ESLint, and Prettier.",
     ],
   },
   {
     company: "Bilo Tech Ltd., Tema",
-    role: "Frontend Developer",
+    role: "Frontend Developer (Mobile & Web)",
     period: "Aug – Oct 2024",
     description:
-      "Developed high-performance web frontend and React Native mobile app for a food-ordering platform.",
+      "Built a React Native food-ordering and menu-browsing app UI focused on performance and usability.",
     achievements: [
-      "Built Next.js frontend with SSR achieving 90+ Lighthouse performance score.",
-      "Integrated Hubtel payment gateway for secure in-app payments.",
-      "Connected REST APIs for authentication and real-time order updates via WebSockets.",
+      "Integrated the Hubtel payment gateway for secure in-app payments.",
+      "Connected REST APIs for authentication and real-time order updates in collaboration with backend engineers.",
+      "Implemented map-based features for location selection, delivery tracking, and order flow.",
+    ],
+  },
+  {
+    company: "Self-Employed",
+    role: "Freelance Full-Stack Engineer",
+    period: "2023 – 2024",
+    description:
+      "Architected and delivered production mobile and web applications across fintech, e-commerce, and ride-hailing as the sole engineer or team lead.",
+    achievements: [
+      "Developed a two-sided ride-hailing marketplace featuring live driver/rider location tracking and real-time trip status via WebSockets, APNs/FCM push notifications, and deep linking.",
+      "Architected multi-tenant security layers with stringent Role-Based Access Control (RBAC) across tiered user categories to guarantee data isolation.",
+      "Engineered subscription and entitlement frameworks with Stripe; developed resilient, idempotent webhook logic to eliminate duplicate billing events.",
+      "Orchestrated third-party OAuth integrations with secure token persistence, automated refresh cycles, and session recovery workflows.",
+      "Implemented CI/CD quality gates via GitHub Actions — strict linting, type-checking, and automated testing to safeguard production deploys.",
+      "Audited and hardened undocumented legacy codebases, remediating critical security vulnerabilities and refactoring for scalability.",
     ],
   },
 ];
+
+export const education = {
+  degree: "B.Sc. Computer Science",
+  school: "University of Cape Coast",
+};
 
 interface Projects {
   slug: string;
@@ -132,6 +138,28 @@ interface Projects {
 }
 export const mobileProjects: Projects[] = [
   {
+    slug: "hunukasa",
+    title: "Hunukasa",
+    description:
+      "A free, open-source Asante Twi course for the diaspora — lessons adapted from the verifiable 1963 FSI curriculum with native audio, offline-first, no ads and no account needed.",
+    imageSrc: "/images/hunukasa.png",
+    gallery: [
+      "/images/hunukasa-learn-path.png",
+      "/images/hunukasa-dialogue.png",
+      "/images/hunukasa-exercise.png",
+      "/images/hunukasa-feedback.png",
+      "/images/hunukasa-correct.png",
+    ],
+    content:
+      "## Overview\nHunukasa is a free, open-source Asante Twi course built for the diaspora. Every lesson is adapted from the verifiable 1963 FSI Twi curriculum (public domain), so learners study authentic material with native audio — no invented phrases, no guesswork.\n\n## Features\n- Audio-first lessons: hear it, read it, then practice with tone-pair exercises\n- Staged learning path with checkpoints across a 150-lesson curriculum (Sounds of Twi, First Words, and more)\n- Practice mode with XP and hearts to keep daily study motivating\n- Offline-first design that works through unreliable connectivity\n- No ads and no account needed — open the app and start learning\n\n## Technical Details\nBuilt as a unified React Native + Expo codebase with Expo Router, targeting iOS, Android, and Web in TypeScript. The marketing site and web experience are powered by Next.js. Course content is structured around the original FSI units with dialogue comprehension, tone discrimination exercises, and spaced practice.",
+    techStack: ["React Native", "Expo", "Expo Router", "TypeScript", "Next.js"],
+    links: {
+      github: "https://github.com/adu-yeboah/hunukasa",
+      demo: "https://hunukasa.vercel.app",
+    },
+    highlight: "Education",
+  },
+  {
     slug: "quick-scan",
     title: "Quick Scan",
     description: "A QR code scanning and generation app for everyday use.",
@@ -147,18 +175,6 @@ export const mobileProjects: Projects[] = [
     },
     highlight: "Utility",
   },
-  // {
-  //   title: "Quick Scan",
-  //   description: "A QR code scanning and generation app for everyday use.",
-  //   imageSrc: "/images/quickscan.png",
-  //   techStack: ["React Native", "Expo", "Camera API"],
-  //   links: {
-  //     preview: "/images/quickscan.png",
-  //     download:
-  //       "https://play.google.com/store/apps/details?id=com.aduyeboah.quickscan",
-  //   },
-  //   highlight: "Utility",
-  // },
   {
     slug: "signease",
     title: "SignEase",
@@ -171,7 +187,6 @@ export const mobileProjects: Projects[] = [
     techStack: ["React Native", "Expo", "Global State"],
     links: {
       preview: "/images/signease.jpg",
-      // download: "ADD_YOUR_LINK_HERE",
     },
     highlight: "Education",
   },
@@ -179,15 +194,14 @@ export const mobileProjects: Projects[] = [
     slug: "InStuddy",
     title: "InStuddy",
     description:
-      "A study aid application for students to manage their coursework and resources.",
+      "AI-powered learning companion — cross-platform mobile app on a unified Expo codebase.",
     imageSrc: "/images/instuddy.png",
     gallery: ["/images/instuddy.png"],
     content:
-      "## Overview\nInStuddy is designed to help students organize their study materials and manage their coursework effectively. It provides a centralized platform for accessing notes, assignments, and other educational resources.\n\n## Technical Details\nBuilt with Next.js for a blazing fast frontend and Laravel for a robust backend, connected to a MySQL database.",
-    techStack: ["React Native", "Expo"],
+      "## Overview\nInStuddy helps students organize study materials, manage coursework, and track their learning progress. The mobile app ships from a unified Expo codebase to iOS, Android, and Web with Expo Router.\n\n## Key Features\n- Google OAuth onboarding with secure JWT session handling and token persistence\n- Real-time status monitoring and offline-first capabilities across a 40+ component architecture\n- Authentication workflows validated with Jest and React Native Testing Library",
+    techStack: ["React Native", "Expo", "Expo Router", "TypeScript"],
     links: {
       demo: "https://www.instuddy.com/",
-      // github: "https://github.com/adu-yeboah/invoicepay",
     },
     highlight: "Education",
   },
@@ -215,30 +229,30 @@ export const webProjects: Projects[] = [
     slug: "InStuddy",
     title: "InStuddy",
     description:
-      "A study aid application for students to manage their coursework and resources.",
+      "AI-powered learning companion that helps students organize coursework and track learning progress.",
     imageSrc: "/images/instuddy.png",
     gallery: ["/images/instuddy.png"],
     content:
-      "## Overview\nInStuddy is designed to help students organize their study materials and manage their coursework effectively. It provides a centralized platform for accessing notes, assignments, and other educational resources.\n\n## Technical Details\nBuilt with Next.js for a blazing fast frontend and Laravel for a robust backend, connected to a MySQL database.",
-    techStack: ["Next.js", "Node JS", "PayStack", "PostgreSQL"],
+      "## Overview\nInStuddy is an AI-powered learning companion that helps students organize study materials, manage coursework, and track their learning progress.\n\n## Key Features\n- AI-assisted study tools powered by the Google Gemini API, with streamed responses and rate-limit/error handling for production reliability\n- Google OAuth 2.0 sign-in with JWT sessions and automatic token refresh across protected endpoints\n- Real-time progress tracking with a modular React component architecture\n\n## Technical Details\nBuilt with Next.js (SSR) and Node.js, backed by a robust PostgreSQL schema for users and learning progress. Authentication suites and critical workflows are validated with Jest and React Testing Library.",
+    techStack: ["Next.js", "Node.js", "PostgreSQL", "Google OAuth", "Gemini API"],
     links: {
       demo: "https://www.instuddy.com/",
-      // github: "https://github.com/adu-yeboah/invoicepay",
     },
-    highlight: "Education",
+    highlight: "Featured",
   },
   {
     slug: "react-flash-message",
     title: "React Flash Message",
     description:
-      "An open-source, reusable React component library for elegant flash notifications with theming support.",
+      "An open-source, customizable React flash notification library with theming, animations, queueing, and a built-in canvas confetti engine.",
     imageSrc: "/images/flashmessage.png",
     gallery: [],
     content:
-      "## Overview\nA reusable React component library published on npm with TypeScript support. Designed for developer experience, API ergonomics, and consistency across React applications.\n\n## Features\n- Theming support for custom branding\n- TypeScript-first with full type safety\n- Semantic versioning and documented API\n- Published and versioned on npm",
-    techStack: ["React", "TypeScript", "npm"],
+      "## Overview\nA lightweight, TypeScript-first React notification library published on npm (`flashmessage-js`). Built for developer experience, accessibility, and clean API ergonomics, with full Next.js App Router support.\n\n## Features\n- **Canvas Confetti Engine** — Built-in HTML5 Canvas burst system for `celebration` messages and on-demand triggers, supporting paper shapes, custom emojis, physics tuning, and custom particle renderers\n- **Theming & Visual Variants** — Custom themes with `solid`, `outline`, and `subtle` variants, per-message `className` hooks, and custom icons with a spring pop-in animation\n- **Animations & Positioning** — Five transition presets (`slide`, `fade`, `scale`, `bounce`, `flip`), six viewport positions, and a synchronized countdown progress bar\n- **Smart Queueing & Timers** — `stack`, `replace`, and `queue` modes with exact hover/focus pause-and-resume timers, persistent messages (`duration: 0`), and click protection for interactive elements\n- **Accessibility First** — Context-aware ARIA roles (`alert`/`status`, `assertive`/`polite`), Escape-to-dismiss keyboard support, and `prefers-reduced-motion` handling\n\n## Technical Details\nBuilt with React and TypeScript and bundled with `tsdown` for dual ESM/CJS output with full type declarations. Backed by an automated Vitest and React Testing Library test suite with GitHub Actions CI/CD workflows.",
+    techStack: ["React", "TypeScript", "Canvas API", "Vitest", "npm"],
     links: {
       github: "https://github.com/adu-yeboah/flash-message",
+      demo: "https://flashmessage-docs.vercel.app/",
     },
     highlight: "Open Source",
   },
@@ -294,23 +308,6 @@ export const webProjects: Projects[] = [
     },
     highlight: "Real Estate",
   },
-  // {
-  //   slug: "chat-app",
-  //   title: "Chat App",
-  //   description:
-  //     "Real-time chat application with WebSockets and end-to-end encryption concepts.",
-  //   imageSrc: "/images/chat.JPG",
-  //   gallery: [
-  //     "/images/chat.JPG"
-  //   ],
-  //   content: "## Overview\nThis Chat App explores real-time communication using WebSockets. It supports private messaging, group chats, and provides a sleek, responsive interface.\n\n## Technical Details\nSocket.io is used for real-time bidirectional event-based communication, backed by Node.js and MongoDB.",
-  //   techStack: ["Next.js", "Node.js", "Socket.io", "MongoDB"],
-  //   links: {
-  //     demo: "https://chat-eta-opal.vercel.app/",
-  //     github: "https://github.com/adu-yeboah/chat",
-  //   },
-  //   highlight: "Real-time",
-  // },
   {
     slug: "istem-academy",
     title: "Istem Academy",
@@ -323,7 +320,6 @@ export const webProjects: Projects[] = [
     techStack: ["React.js", "Laravel", "Inertia.js"],
     links: {
       demo: "https://www.isteamacademi.com/",
-      // github: 'https://github.com/adu-yeboah/chat',
     },
     highlight: "Real-time",
   },
@@ -344,26 +340,43 @@ export const webProjects: Projects[] = [
   },
 ];
 
+// Curated order shown on the home page; every project keeps its /projects/[slug] page.
+const allProjects = [...webProjects, ...mobileProjects];
+const featuredSlugs = ["hunukasa", "InStuddy", "invoice-pay", "react-flash-message", "quick-scan", "flick-time"];
+export const featuredProjects = featuredSlugs
+  .map((slug) => allProjects.find((p) => p.slug === slug))
+  .filter((p): p is Projects => Boolean(p));
+export const otherProjects = allProjects.filter((p) => !featuredSlugs.includes(p.slug));
+
 export const contactInfo = [
   {
     type: "Email",
     value: "aduyeboah001@gmail.com",
     href: "mailto:aduyeboah001@gmail.com",
     icon: Mail,
-    color: "hover:text-cyan-400",
+  },
+  {
+    type: "Phone",
+    value: "+233 50 927 2549",
+    href: "tel:+233509272549",
+    icon: Phone,
   },
   {
     type: "GitHub",
     value: "github.com/adu-yeboah",
     href: "https://github.com/adu-yeboah/",
     icon: Github,
-    color: "hover:text-white",
   },
   {
     type: "LinkedIn",
     value: "linkedin.com/in/adu-yeboah",
     href: "https://linkedin.com/in/adu-yeboah",
     icon: Linkedin,
-    color: "hover:text-blue-500",
+  },
+  {
+    type: "Location",
+    value: "Accra, Ghana",
+    href: "https://www.google.com/maps/place/Accra,+Ghana",
+    icon: MapPin,
   },
 ];

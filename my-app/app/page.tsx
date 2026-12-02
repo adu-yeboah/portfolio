@@ -15,10 +15,10 @@ export default function Home() {
       <BackToTop />
 
       <Hero />
-      <About />
-      <Skills />
-      <Projects />
       <Experience />
+      <About />
+      <Projects />
+      <Skills />
       <Contact />
       <Footer />
     </main>
